@@ -6,20 +6,29 @@ This folder is a **100% self-contained, copy-paste-ready video generation studio
 
 ## 1. How to Move & Use This Folder in a Remote Workspace
 
-### Option A: Remote Coding / Agent Workspace (Antigravity, Claude Code, Cursor, Codex, VS Code)
-1. Copy-paste this entire `Lang_Huey_Video_Studio_Kit` folder into your remote workspace.
-2. Open the folder in your AI tool. Because `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` sit right at the root, the agent automatically reads all Lang Huey rules on Turn 1.
-3. If you will render **Remotion 60fps videos + Python cinema audio** on that remote machine, run this one-time setup inside `remotion_starter/`:
+### Option A: Antigravity Remote Workspace (Recommended)
+1. In **Google Antigravity**, connect your GitHub repo `https://github.com/Alqaasimee-jr2/Lang-Huey-Content.git` to a Remote Workspace.
+2. Antigravity automatically discovers and loads:
+   - Root rules: `AGENTS.md` and `GEMINI.md` (active on Turn 1 with zero re-prompting).
+   - Native workspace skills in `.agents/skills/`: `lang-huey-remotion-video`, `lang-huey-video-prompts`, and `lang-huey-cinema-audio`.
+3. For **Remotion 60fps rendering + Python cinema audio** inside the Linux remote container, set the remote environment setup script to (or ask the remote agent to run once):
+   ```bash
+   bash setup_remote_linux.sh
+   ```
+   This installs/verifies `ffmpeg`, Python audio dependencies, and Remotion packages, runs `npm run typecheck`, and confirms the circular audio mastering pipeline passes Gate 2.
+4. Give your video request immediately, for example:
+   > *"Create a 36s SFX-only endless-loop Remotion video about our 0.8x slow-speed ear-training feature in 16:9 and 9:16."*
+
+### Option B: Other Coding / Agent Workspaces (Claude Code, Cursor, Codex, VS Code)
+1. Clone or copy-paste this folder into your workspace (`CLAUDE.md` and `AGENTS.md` auto-load).
+2. Run once if rendering locally:
    ```bash
    cd remotion_starter
    npm install
    pip install -r audio_engine/requirements.txt
    ```
-   *(Make sure `node` v18+, `python` 3.10+, and `ffmpeg`/`ffprobe` are installed on the remote machine.)*
-4. Give your video request immediately, for example:
-   > *"Read AGENTS.md and create a 36s SFX-only endless-loop Remotion video about our 0.8x slow-speed ear-training feature in 16:9 and 9:16."*
 
-### Option B: Remote Document Folder / AI Chat Project (Google Drive, Notebook, Gemini Gem, Claude Project, ChatGPT Project)
+### Option C: Remote Document Folder / AI Chat Project (Google Drive, Notebook, Gemini Gem, Claude Project, ChatGPT Project)
 1. Upload the `AGENTS.md`, `rules/` folder, `prompts/` folder, `ASSET_MANIFEST.md`, and the reference images from `assets/logos/` and `assets/images/`.
 2. Paste the one-line kickoff message from `prompts/KICKOFF_PROMPTS.md` (Section 1) on your very first message so the remote AI locks onto every rule immediately.
 3. Ask for any video prompt suite (Google Flow, Veo, Kling, Runway), 3D illustration prompt batch, storyboard, script, or social caption set.

@@ -21,7 +21,17 @@ Open this repository in any AI workspace (Antigravity, Claude Code, Cursor, Code
 | `remotion_starter/` | Lightweight Remotion 4 + TypeScript starter, 18 unified motion components, portable Python cinema audio DSP library, and `verify_video.py` QA harness |
 | `reference_specs/` | Completed flagship video design specs, captions, and script benchmarks |
 
-## One-Time Setup for Rendering (Remotion + Python Audio)
+## Antigravity Remote Workspace Quick Setup (Linux Sandbox)
+
+1. Connect `https://github.com/Alqaasimee-jr2/Lang-Huey-Content.git` in **Antigravity Remote Workspace**.
+2. Antigravity automatically loads `AGENTS.md`, `GEMINI.md`, and the 3 native workspace skills inside `.agents/skills/` (`lang-huey-remotion-video`, `lang-huey-video-prompts`, `lang-huey-cinema-audio`).
+3. Put this one-liner in your remote environment setup script (or ask the remote agent to run it once):
+
+```bash
+bash setup_remote_linux.sh
+```
+
+## Manual Local Setup (Windows / macOS / Linux)
 
 ```bash
 cd remotion_starter

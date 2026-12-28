@@ -5,6 +5,12 @@ Config.setVideoImageFormat('png');
 Config.setOverwriteOutput(true);
 Config.setConcurrency(4);
 
+// In GPU-less Linux cloud containers (such as Antigravity Remote Workspace),
+// software Angle ('swangle') keeps 3D perspective transforms and SVG filters rock-solid.
+if (process.platform === 'linux') {
+  Config.setChromiumOpenGlRenderer('swangle');
+}
+
 // Cross-platform Chrome / Chromium auto-detection (Windows, macOS, Linux).
 // If none are present, Remotion automatically downloads/uses its managed headless shell.
 const candidateBrowsers = [
