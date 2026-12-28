@@ -1,0 +1,25 @@
+{
+  "name": "lang-huey-video-studio-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portable Lang Huey Remotion 4 motion-graphics starter with 18 reusable brand components, offline fonts, cinema audio engine, and QA verification.",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render:starter:16x9": "remotion render src/index.ts StarterSample16x9 out/Lang_Huey_Starter_16x9.mp4 --codec=h264 --pixel-format=yuv420p --crf=17",
+    "render:starter:9x16": "remotion render src/index.ts StarterSample9x16 out/Lang_Huey_Starter_9x16.mp4 --codec=h264 --pixel-format=yuv420p --crf=17",
+    "render:starter": "npm run render:starter:16x9 && npm run render:starter:9x16"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/fonts": "^4.0.0",
+    "@remotion/media": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}

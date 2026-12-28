@@ -1,0 +1,21 @@
+# Dependencies & caches
+node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Remotion rendered outputs & QA sheets (keep repo lightweight)
+remotion_starter/out/
+remotion_starter/audio_engine/tts_cache/
+remotion_starter/audio_engine/*seam_preview*.wav
+remotion_starter/public/audio/*.wav
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
